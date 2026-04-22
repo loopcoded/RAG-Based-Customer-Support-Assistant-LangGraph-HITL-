@@ -1,13 +1,13 @@
-from langchain_community.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.schema import Document
+from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 import os
 import shutil
 
 CHROMA_PATH = "chroma"
-DATA_PATH = "data/books/data/books/The Project Gutenberg eBook of Alice's Adventures in Wonderland.pdf"
+DATA_PATH = "data/books/alice.txt"
 
 def main():
     generate_data_store()
@@ -18,7 +18,7 @@ def generate_data_store():
     save_to_chroma(chunks)
 
 def load_documents():
-    loader = PyPDFLoader(DATA_PATH)
+    loader = TextLoader(DATA_PATH, encoding="utf-8")
     documents = loader.load()
     return documents
 
@@ -36,9 +36,11 @@ def save_to_chroma(chunks: list[Document]):
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
     db = Chroma.from_documents(
-        chunks, embeddings, persist_directory=CHROMA_PATH
+        chunks,
+        embeddings,
+        persist_directory=CHROMA_PATH
     )
-    db.persist()
+
     print("Database created successfully.")
 
 if __name__ == "__main__":
