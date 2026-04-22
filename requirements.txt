@@ -1,0 +1,5 @@
+langgraph
+langchain-huggingface
+langchain-chroma
+langchain-ollama
+pypdf

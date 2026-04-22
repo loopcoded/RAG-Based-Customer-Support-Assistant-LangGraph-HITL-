@@ -1,0 +1,17 @@
+# Ignore Python envs
+.venv/
+__pycache__/
+
+# Ignore Chroma DB storage
+chroma/
+*.db
+*.sqlite3
+
+# Ignore environment files
+.env
+
+# Ignore  junk files
+.DS_Store
+/books
+data/books/*.pdf
+assets/**/*
